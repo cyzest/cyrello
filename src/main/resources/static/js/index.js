@@ -119,7 +119,11 @@ function register() {
             password: password
         }),
         success: function () {
-            window.location.href = "/";
+            alert("회원가입이 완료되었습니다. 로그인해 주세요.");
+            $('#email').val(email);
+            $('#password').val('');
+            $('#login-form-link').click();
+            $('#password').focus();
         },
         error: function (error) {
 

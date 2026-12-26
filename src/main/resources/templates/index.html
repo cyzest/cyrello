@@ -2,21 +2,33 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8" />
-    <title>Cyrello</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyrello - 로그인</title>
     <link rel="stylesheet" href="/webjars/bootstrap/4.1.3/css/bootstrap.min.css" />
+    <link rel="stylesheet" th:href="@{/css/cyrello.css}" />
     <link rel="stylesheet" th:href="@{/css/index.css}" />
     <script src="/webjars/jquery/3.3.1-1/jquery.min.js"></script>
     <script src="/webjars/bootstrap/4.1.3/js/bootstrap.min.js"></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-23325275-3"></script>
     <script th:src="@{/js/common.js}"></script>
     <script th:src="@{/js/index.js}"></script>
 </head>
-<body>
+<body class="bg-ocean" style="min-height:100vh;">
 <div class="container">
+    <div class="text-center text-white mb-4">
+        <div class="d-inline-flex align-items-center" style="gap:10px;">
+            <span class="cy-brand-icon" style="width:36px; height:36px; padding:6px;">
+                <span style="width:9px; height:22px;"></span>
+                <span style="width:9px; height:14px;"></span>
+            </span>
+            <h1 style="font-weight:800; margin:0; letter-spacing:-0.5px;">Cyrello</h1>
+        </div>
+        <p class="mt-2 mb-0" style="opacity:0.92; font-size:15px;">보드, 리스트, 카드로 업무를 시각적으로 관리하세요.</p>
+    </div>
+
     <div class="row">
-        <div class="col-lg-6 offset-md-3">
-            <div class="card text-white bg-login">
-                <div class="card-header">
+        <div class="col-lg-5 col-md-7 mx-auto">
+            <div class="card bg-login border-0" style="border-radius:10px;">
+                <div class="card-header" style="border-radius:10px 10px 0 0;">
                     <div class="row">
                         <div class="col-6">
                             <a href="#" class="active" id="login-form-link">로그인</a>
@@ -28,45 +40,33 @@
                     <hr>
                 </div>
                 <div class="card-body">
-                    <div class="row">
-                        <div class="col-xl-12">
-                            <form id="login-form" role="form" style="display: block;" onsubmit="return login();">
-                                <div class="form-group">
-                                    <input type="text" id="email" tabindex="1" class="form-control" placeholder="Email" value="" />
-                                </div>
-                                <div class="form-group">
-                                    <input type="password" id="password" tabindex="2" class="form-control" placeholder="Password" />
-                                </div>
-                                <div class="form-group">
-                                    <div class="row">
-                                        <div class="col-md-6 offset-sm-3">
-                                            <input type="submit" id="login-submit" tabindex="4" value="로그인"
-                                                   class="form-control btn btn-login ga" data-ga-category="index" data-ga-action="login" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </form>
-                            <form id="register-form" role="form" style="display: none;" onsubmit="return register();">
-                                <div class="form-group">
-                                    <input type="email" id="reg_email" tabindex="1" class="form-control" placeholder="Email" value="" />
-                                </div>
-                                <div class="form-group">
-                                    <input type="password" id="reg_password" tabindex="2" class="form-control" placeholder="Password" />
-                                </div>
-                                <div class="form-group">
-                                    <input type="password" id="confirm-password" tabindex="2" class="form-control" placeholder="Confirm Password" />
-                                </div>
-                                <div class="form-group">
-                                    <div class="row">
-                                        <div class="col-md-6 offset-sm-3">
-                                            <input type="submit" id="register-submit" tabindex="4" value="등록"
-                                                   class="form-control btn btn-register ga" data-ga-category="index" data-ga-action="register" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </form>
+                    <form id="login-form" role="form" style="display: block;" onsubmit="return login();">
+                        <div class="form-group">
+                            <input type="text" id="email" tabindex="1" class="form-control" placeholder="Email" value="" />
                         </div>
-                    </div>
+                        <div class="form-group">
+                            <input type="password" id="password" tabindex="2" class="form-control" placeholder="Password" />
+                        </div>
+                        <div class="form-group mb-0">
+                            <input type="submit" id="login-submit" tabindex="4" value="로그인"
+                                   class="form-control btn btn-login ga" data-ga-category="index" data-ga-action="login" />
+                        </div>
+                    </form>
+                    <form id="register-form" role="form" style="display: none;" onsubmit="return register();">
+                        <div class="form-group">
+                            <input type="email" id="reg_email" tabindex="1" class="form-control" placeholder="Email" value="" />
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="reg_password" tabindex="2" class="form-control" placeholder="Password" />
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="confirm-password" tabindex="3" class="form-control" placeholder="Confirm Password" />
+                        </div>
+                        <div class="form-group mb-0">
+                            <input type="submit" id="register-submit" tabindex="4" value="계정 만들기"
+                                   class="form-control btn btn-register ga" data-ga-category="index" data-ga-action="register" />
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
