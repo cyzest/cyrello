@@ -50,6 +50,12 @@ public class UserService implements UserDetailsService {
         return new UserInfo(userRepository.saveAndFlush(user));
     }
 
+    public UserInfo getUserInfo(String userId) throws Exception {
+        return userRepository.findById(userId)
+                .map(UserInfo::new)
+                .orElseThrow(() -> new BasedException(com.cyzest.cyrello.exception.CommonExceptionType.UNAUTHORIZED));
+    }
+
     @Override
     public UserDetails loadUserByUsername(String email) {
         return userRepository.findByEmail(email)

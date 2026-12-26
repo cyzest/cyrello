@@ -32,4 +32,12 @@ public class UserController {
         return apiResponse;
     }
 
+    @GetMapping("/users/me")
+    public ApiResponse getMe(org.springframework.security.core.Authentication authentication) throws Exception {
+
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.putExtra("user", userService.getUserInfo(authentication.getName()));
+        return apiResponse;
+    }
+
 }

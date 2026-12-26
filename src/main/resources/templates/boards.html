@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyrello - 보드 목록</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/4.1.3/css/bootstrap.min.css" />
+    <link rel="stylesheet" th:href="@{/css/cyrello.css}" />
+    <script src="/webjars/jquery/3.3.1-1/jquery.min.js"></script>
+    <script src="/webjars/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+    <script th:src="@{/js/boards.js}"></script>
+</head>
+<body>
+
+<nav class="cy-navbar">
+    <div class="cy-nav-left">
+        <a class="cy-brand" href="/">
+            <span class="cy-brand-icon"><span></span><span></span></span>
+            <span>Cyrello</span>
+        </a>
+        <a class="cy-nav-btn" href="/tasks">기존 할일 목록</a>
+    </div>
+    <div class="cy-nav-right">
+        <button class="cy-nav-btn primary" onclick="openCreateBoardModal()">+ 새 보드 만들기</button>
+        <div class="cy-user-pill" id="userPill" style="display:none;">
+            <span class="cy-avatar sm" id="userAvatar">U</span>
+            <span id="userEmailLabel"></span>
+        </div>
+        <button class="cy-nav-btn" onclick="logout()">로그아웃</button>
+    </div>
+</nav>
+
+<div class="boards-container">
+    <div class="d-flex align-items-center justify-content-between flex-wrap mb-2">
+        <div>
+            <h3 style="font-weight:800; margin-bottom:2px;">내 워크스페이스</h3>
+            <p class="text-muted mb-0" style="font-size:13px;">보드를 선택하거나 새로 만들어 트렐로처럼 카드와 리스트를 관리하세요.</p>
+        </div>
+        <div class="d-flex align-items-center" style="gap:8px;">
+            <button class="btn btn-outline-primary btn-sm" onclick="createSampleBoard()">✨ 샘플 보드 생성</button>
+            <button class="btn btn-outline-secondary btn-sm" id="toggleArchivedBtn" onclick="toggleArchived()">보관된 보드 보기</button>
+        </div>
+    </div>
+
+    <div id="starredSection" style="display:none;">
+        <div class="boards-section-title">★ 즐겨찾는 보드</div>
+        <div class="boards-grid" id="starredBoardsGrid"></div>
+    </div>
+
+    <div class="boards-section-title">📋 전체 보드</div>
+    <div class="boards-grid" id="boardsGrid"></div>
+
+    <div id="archivedSection" style="display:none;">
+        <div class="boards-section-title">🗄 보관된 보드</div>
+        <div class="boards-grid" id="archivedBoardsGrid"></div>
+    </div>
+</div>
+
+<!-- 새 보드 만들기 모달 -->
+<div class="modal fade" id="createBoardModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title font-weight-bold">새 보드 만들기</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form onsubmit="return submitCreateBoard();">
+                <div class="modal-body">
+                    <div id="boardPreview" class="board-tile bg-ocean mb-3" style="height:82px; cursor:default;">
+                        <div class="board-tile-content">
+                            <div class="board-tile-title" id="boardPreviewTitle">보드 제목 미리보기</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-weight-bold" style="font-size:13px;">보드 제목 *</label>
+                        <input type="text" id="newBoardTitle" class="form-control" maxlength="100" placeholder="예: 제품 개발 스프린트" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="font-weight-bold" style="font-size:13px;">설명 (선택)</label>
+                        <textarea id="newBoardDesc" class="form-control" rows="2" maxlength="500" placeholder="이 보드의 목적을 간단히 적어주세요."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-weight-bold" style="font-size:13px;">배경 테마</label>
+                        <div class="bg-swatch-row" id="newBoardBgSwatches"></div>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="createDefaultLists" checked />
+                        <label class="form-check-label" for="createDefaultLists" style="font-size:13px;">기본 리스트 자동 생성 (할 일 / 진행 중 / 완료)</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">취소</button>
+                    <button type="submit" class="btn btn-primary font-weight-bold">보드 만들기</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
